@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OneSync Clarity in your currency - Habits</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <nav class="sidebar">
+      <div class="sidebar-header">
+        <h1>OneSync</h1>
+        <p>Clarity in your currency</p>
+      </div>
+      <ul class="nav-links">
+        <li onclick="window.location.href='dashboard.html'"><i class="fa-solid fa-house"></i> Home</li>
+        <li onclick="window.location.href='split.html'"><i class="fa-solid fa-wallet"></i> Split</li>
+        <li onclick="window.location.href='finance.html'"><i class="fa-solid fa-money-bill-trend-up"></i> Finance</li>
+        <li class="active" onclick="window.location.href='habits.html'">
+          <div class="active-indicator"></div>
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Habits
+        </li>
+      </ul>
+      <div class="sidebar-bottom">
+        <button class="new-entry-btn" id="open-entry-modal">New Entry</button>
+        <div class="user-profile" onclick="window.location.href='profile.html'" style="cursor:pointer;">
+          <img src="https://i.pravatar.cc/150?img=11" alt="Alex Rivera" class="user-avatar">
+          <div class="user-info">
+            <span class="name">Alex Rivera</span>
+            <span class="role">Premium Member</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <main class="main-content">
+      <header class="top-bar">
+        <div class="search-bar">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Search routines or workflows...">
+        </div>
+        <div class="header-actions">
+          <button id="theme-switch-btn" style="background:none; border:none; color:inherit; font-size:1.1rem; cursor:pointer;" title="Toggle Theme"></button>
+          <i class="fa-regular fa-bell"></i>
+          <i class="fa-solid fa-gear"></i>
+          <span class="header-title">Habit Forge</span>
+        </div>
+      </header>
+
+      <div class="tab-content active" id="habits-tab">
+        <div class="habits-header-section">
+          <div class="habits-title-area">
+            <h2>Elevate Your <span class="highlight-purple-text">Rituals.</span></h2>
+            <p>Today is your 42-day milestone. Every small action is a brick in the architecture of your future self.
+            </p>
+          </div>
+          <div class="current-streak-badge">
+            <span class="dot cyan"></span> Current Streak: 12 Days
+          </div>
+        </div>
+
+        <div class="habits-main-grid">
+          <div class="streak-card card glass-card glow-cyan-subtle">
+            <div class="streak-top">
+              <div>
+                <h3>Consistency King</h3>
+                <p>Your momentum is peaking</p>
+              </div>
+              <i class="fa-solid fa-award icon-award"></i>
+            </div>
+            <div class="streak-center">
+              <h1 class="huge-streak" id="habit-streak-val">42</h1>
+              <p class="streak-label">DAILY STREAK</p>
+            </div>
+            <div class="days-row">
+              <div class="day-circle active">M</div>
+              <div class="day-circle active">T</div>
+              <div class="day-circle active">W</div>
+              <div class="day-circle active">T</div>
+              <div class="day-circle active">F</div>
+              <div class="day-circle muted">S</div>
+              <div class="day-circle muted">S</div>
+            </div>
+          </div>
+
+          <div class="habits-right-col">
+            <div class="active-goals card glass-card">
+              <h3>Active Goals</h3>
+              <div class="goals-rings" id="dynamic-goals-rings">
+                <!-- JS Populates active goal rings based on HabitTracks -->
+              </div>
+            </div>
+
+            <div class="habit-actions-row">
+              <div class="habit-action-card card glass-card dark-gradient">
+                <div class="action-top">
+                  <div class="icon-circle border-cyan"><i class="fa-solid fa-expand"></i></div>
+                  <button class="log-btn" id="gym-log-btn">LOG</button>
+                </div>
+                <div class="action-bottom">
+                  <h4>Daily Gym</h4>
+                  <p id="gym-status-txt">Last entry. Yesterday</p>
+                </div>
+              </div>
+
+              <div class="habit-action-card card glass-card red-gradient">
+                <div class="action-top">
+                  <div class="icon-circle outline-pink-glass"><i class="fa-solid fa-spa text-pink"></i></div>
+                  <div class="check-circle" id="med-check-icon" style="display:none;"><i class="fa-solid fa-check"></i>
+                  </div>
+                </div>
+                <div class="action-bottom relative">
+                  <div>
+                    <h4>Meditation</h4>
+                    <p class="text-pink" id="med-status-txt">Pending</p>
+                  </div>
+                  <button class="chat-btn"><i class="fa-solid fa-comment"></i></button>
+                  <button class="plus-btn-large" id="med-log-btn"><i class="fa-solid fa-plus"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header line-behind mt-4">
+            <h3>Advanced Trackers</h3>
+            <div class="arrows bg-dark-layer">
+               <button class="arrow-btn" id="open-add-habit-modal"><i class="fa-solid fa-plus"></i></button>
+            </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 20px; width: 100%; margin-bottom: 40px;" id="dynamic-habits-container">
+           <!-- JS populates custom habits here -->
+        </div>
+
+        <div class="ethereal-insights">
+          <div class="section-header line-behind">
+            <h3>Ethereal Insights</h3>
+            <div class="arrows bg-dark-layer">
+              <button class="arrow-btn"><i class="fa-solid fa-chevron-left"></i></button>
+              <button class="arrow-btn"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+          <div class="insights-grid">
+            <div class="insight-card">
+              <div class="insight-img-wrapper">
+                <div class="placeholder-img bg-dark-glow">
+                  <i class="fa-solid fa-person-praying"
+                    style="font-size: 3rem; color: #ffb84d; text-shadow: 0 0 20px rgba(255,184,77,0.5);"></i>
+                </div>
+              </div>
+              <p class="category purple-text">MEDITATION-DEEP FOCUS</p>
+              <h4>Why the first 10 minutes of silence define your creative output.</h4>
+            </div>
+            <div class="insight-card">
+              <div class="insight-img-wrapper">
+                <div class="placeholder-img bg-darker">
+                  <span
+                    style="font-size: 1.1rem; color: #aaa; text-align: center; line-height: 1.5">Nutritional<br>Insight</span>
+                </div>
+              </div>
+              <p class="category purple-text">NUTRITIONAL INSIGHT</p>
+              <h4>Fueling the marathon: The biology of intermittent ritual habits.</h4>
+            </div>
+            <div class="insight-card text-card">
+              <div class="quote-box">
+                <p>"We are what we repeatedly do. Excellence, then, is not an act, but a habit."</p>
+              </div>
+              <p class="category pink-text mt-3">PHILOSOPHY INSIGHT</p>
+              <h4>Aristotle's guide to modern digital habit architecture.</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="entry-modal">
+    <div class="modal-content card">
+      <h3>New Transaction</h3>
+      <div class="form-group">
+        <label>Type</label>
+        <select id="entry-type" class="form-input">
+          <option value="expense">Expense</option>
+          <option value="income">Income</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Title / Description</label>
+        <input type="text" id="entry-title" class="form-input" placeholder="e.g., Grocery Shopping">
+      </div>
+      <div class="form-group">
+        <label>Amount ($)</label>
+        <input type="number" id="entry-amount" class="form-input" placeholder="0.00">
+      </div>
+      <div class="modal-actions">
+        <button id="cancel-entry" class="filter-btn">Cancel</button>
+        <button id="save-entry" class="add-expense-btn">Save Entry</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="add-habit-modal">
+    <div class="modal-content card">
+      <h3>Create Custom Habit</h3>
+      <div class="form-group">
+        <label>Habit Name</label>
+        <input type="text" id="habit-name-input" class="form-input" placeholder="e.g., Morning Yoga">
+      </div>
+      <div class="form-group">
+        <label>Duration Target (Days)</label>
+        <select id="habit-dur-input" class="form-input">
+           <option value="7">7 Days</option>
+           <option value="14">14 Days</option>
+           <option value="30">30 Days</option>
+           <option value="60">60 Days</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button id="cancel-add-habit" class="filter-btn">Cancel</button>
+        <button id="save-add-habit" class="add-expense-btn">Create Habit</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
+
+

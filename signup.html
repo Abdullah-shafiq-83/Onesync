@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>OneSync - Sign Up</title>
+  <link rel="stylesheet" href="auth.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
+  <div class="split-view">
+    
+    <!-- LEFT SIDE -->
+    <div class="split-left">
+        <div class="hero-logo">
+            <div class="auth-logo-icon"><i class="fa-solid fa-atom"></i></div>
+            OneSync
+        </div>
+        <h1 class="hero-tag">Master your<br><span>digital</span> ecosystem.</h1>
+        <p class="hero-desc">The premium Clarity in your currency suite designed for those who demand precision. Synchronize your finances, habits, and productivity in one unified interface.</p>
+        
+        <div class="feature-cards">
+            <div class="feature-card">
+                <i class="fa-solid fa-wallet icon"></i>
+                <h4>Finance Sync</h4>
+                <p>Real-time ledger and budget tracking.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-bolt icon"></i>
+                <h4>Habit Forge</h4>
+                <p>Deep work streaks and daily rituals.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT SIDE / FORM -->
+    <div class="split-right">
+        <div class="auth-card">
+            <h2>Join the Ecosystem</h2>
+            <p>Start your journey to total Clarity in your currency.</p>
+
+            <form id="signup-form">
+                <div class="form-group">
+                  <label>FULL NAME</label>
+                  <input type="text" id="fname" class="form-control" placeholder="Alex Rivera" required>
+                  <i class="fa-regular fa-user input-icon" style="top: 38px; left: 14px; right: auto; position:absolute; pointer-events:none;"></i>
+                </div>
+
+                <div class="form-group">
+                  <label>EMAIL ADDRESS</label>
+                  <input type="email" id="email" class="form-control" placeholder="alex@OneSync.com" required>
+                  <i class="fa-solid fa-at input-icon" style="top: 38px; left: 14px; right: auto; position:absolute; pointer-events:none;"></i>
+                </div>
+                
+                <div class="form-group">
+                  <label>PASSWORD</label>
+                  <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+                  <i class="fa-solid fa-lock input-icon" style="top: 38px; left: 14px; right: auto; position:absolute; pointer-events:none;"></i>
+                </div>
+
+                <!-- Fix icon padding for the inputs in signup since we absolute positioned left icons -->
+                <style> 
+                   .split-right .form-control { padding-left: 40px; } 
+                </style>
+
+                <button type="submit" class="btn-primary" style="margin-top: 10px;">Create Account <i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+
+            <div class="divider"><span>OR CONTINUE WITH</span></div>
+
+            <div class="social-btns">
+              <button type="button" class="btn-social"><i class="fa-brands fa-google text-danger"></i> Google</button>
+              <button type="button" class="btn-social"><i class="fa-brands fa-apple"></i> Apple</button>
+            </div>
+
+            <div class="auth-footer">
+              Already have an account? <a href="login.html">Sign in here</a>
+            </div>
+        </div>
+
+        <div class="bottom-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Support</a>
+        </div>
+    </div>
+
+  </div>
+
+  <script>
+    document.getElementById('signup-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        // Just redirect to login on successful signup for demo purposes
+        alert('Account created! Proceeding to login.');
+        window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OneSync Clarity in your currency - Finance</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-container">
+    <nav class="sidebar">
+      <div class="sidebar-header">
+        <h1>OneSync</h1>
+        <p>Clarity in your currency</p>
+      </div>
+      <ul class="nav-links">
+        <li onclick="window.location.href='dashboard.html'"><i class="fa-solid fa-house"></i> Home</li>
+        <li onclick="window.location.href='split.html'"><i class="fa-solid fa-wallet"></i> Split</li>
+        <li class="active" onclick="window.location.href='finance.html'">
+          <div class="active-indicator"></div>
+          <i class="fa-solid fa-money-bill-trend-up"></i> Finance
+        </li>
+        <li onclick="window.location.href='habits.html'"><i class="fa-solid fa-wand-magic-sparkles"></i> Habits</li>
+      </ul>
+      <div class="sidebar-bottom">
+        <button class="new-entry-btn" id="open-entry-modal">New Entry</button>
+        <div class="user-profile" onclick="window.location.href='profile.html'" style="cursor:pointer;">
+          <img src="https://i.pravatar.cc/150?img=11" alt="Alex Rivera" class="user-avatar">
+          <div class="user-info">
+            <span class="name">Alex Rivera</span>
+            <span class="role">Premium Member</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <main class="main-content">
+      <header class="top-bar">
+        <div class="search-bar">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Search ledgers or insights...">
+        </div>
+        <div class="header-actions">
+          <button id="theme-switch-btn" style="background:none; border:none; color:inherit; font-size:1.1rem; cursor:pointer;" title="Toggle Theme"></button>
+          <i class="fa-regular fa-bell"></i>
+          <i class="fa-solid fa-gear"></i>
+          <span class="header-title">Financial Engine</span>
+        </div>
+      </header>
+
+      <div class="tab-content active" id="finance-tab">
+        <div class="finance-header">
+          <div class="balance-section">
+            <p class="label">Total Available Balance</p>
+            <h2 class="huge-balance" id="finance-balance-val">$142,580.42</h2>
+          </div>
+          <div class="growth-section">
+            <p class="label">MONTHLY GROWTH</p>
+            <div class="growth-val">
+              <span class="positive">+12.4%</span>
+              <div class="icon-circle small cyan-glass"><i class="fa-solid fa-arrow-trend-up"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="finance-top-row">
+          <div class="monthly-spending card plugin-glow">
+            <div class="card-header">
+              <div>
+                <h3>Monthly Spending</h3>
+                <p class="subtitle mt-0">Analysis of your consumption habits across all categories</p>
+              </div>
+              <div class="toggle">
+                <button class="active">6 Months</button>
+                <button>Yearly</button>
+              </div>
+            </div>
+            <div class="bar-chart" id="finance-bar-chart"></div>
+          </div>
+          <div class="finance-side-widgets">
+            <div class="investment-wallet card">
+              <p class="label">INVESTMENT WALLET</p>
+              <h3 id="investment-wallet-val">$48,290.00</h3>
+              <button class="glass-btn">Manage Assets</button>
+            </div>
+            <div class="financial-health">
+              <h4>Financial Health</h4>
+              <div class="health-content">
+                <div class="shield-badge"><span>82</span></div>
+                <div class="health-text">
+                  <h5>Excellent</h5>
+                  <p>Your savings rate is 15% higher than last month.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="budget-limits-section">
+          <div class="section-header">
+            <div>
+              <h3>Budget Limits</h3>
+              <p class="subtitle mt-0">Active monthly allocations</p>
+            </div>
+            <a href="#" class="view-all">Edit Budgets <i class="fa-solid fa-chevron-right ml-1"></i></a>
+          </div>
+          <div class="budget-cards-grid" id="budgets-grid-dynamic"></div>
+        </div>
+
+        <div class="transaction-history card">
+          <div class="card-header border-b">
+            <h3>Transaction History</h3>
+            <div class="actions split-actions">
+              <button class="filter-btn small">Filter</button>
+              <button class="filter-btn small">Export CSV</button>
+            </div>
+          </div>
+          <div style="overflow-x: auto;">
+            <table class="tx-table">
+              <thead>
+                <tr>
+                  <th>DESCRIPTION</th>
+                  <th>CATEGORY</th>
+                  <th>DATE</th>
+                  <th>STATUS</th>
+                  <th>AMOUNT</th>
+                </tr>
+              </thead>
+              <tbody id="tx-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="entry-modal">
+    <div class="modal-content card">
+      <h3>New Transaction</h3>
+      <div class="form-group">
+        <label>Type</label>
+        <select id="entry-type" class="form-input">
+          <option value="expense">Expense</option>
+          <option value="income">Income</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Title / Description</label>
+        <input type="text" id="entry-title" class="form-input" placeholder="e.g., Grocery Shopping">
+      </div>
+      <div class="form-group">
+        <label>Amount ($)</label>
+        <input type="number" id="entry-amount" class="form-input" placeholder="0.00">
+      </div>
+      <div class="modal-actions">
+        <button id="cancel-entry" class="filter-btn">Cancel</button>
+        <button id="save-entry" class="add-expense-btn">Save Entry</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OneSync Clarity in your currency - Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-container">
+    <nav class="sidebar">
+      <div class="sidebar-header">
+        <h1>OneSync</h1>
+        <p>Clarity in your currency</p>
+      </div>
+      <ul class="nav-links">
+        <li class="active" onclick="window.location.href='dashboard.html'">
+          <div class="active-indicator"></div>
+          <i class="fa-solid fa-house"></i> Home
+        </li>
+        <li onclick="window.location.href='split.html'"><i class="fa-solid fa-wallet"></i> Split</li>
+        <li onclick="window.location.href='finance.html'"><i class="fa-solid fa-money-bill-trend-up"></i> Finance</li>
+        <li onclick="window.location.href='habits.html'"><i class="fa-solid fa-wand-magic-sparkles"></i> Habits</li>
+      </ul>
+      <div class="sidebar-bottom">
+        <button class="new-entry-btn" id="open-entry-modal">New Entry</button>
+        <div class="user-profile" onclick="window.location.href='profile.html'" style="cursor:pointer;">
+          <img src="https://i.pravatar.cc/150?img=11" alt="Alex Rivera" class="user-avatar">
+          <div class="user-info">
+            <span class="name">Alex Rivera</span>
+            <span class="role">Premium Member</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <main class="main-content">
+      <header class="top-bar">
+        <div class="search-bar">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Search analytics, tasks, or habits...">
+        </div>
+        <div class="header-actions">
+          <button id="theme-switch-btn" style="background:none; border:none; color:inherit; font-size:1.1rem; cursor:pointer;" title="Toggle Theme"></button>
+          <i class="fa-regular fa-bell"></i>
+          <i class="fa-solid fa-gear"></i>
+          <span class="header-title">OneSync Dashboard</span>
+        </div>
+      </header>
+
+      <div class="tab-content active" id="home-tab">
+        <div class="welcome-section">
+          <div class="welcome-text">
+            <h2>Welcome back,<br><span class="highlight-name">Alex.</span></h2>
+            <p>Your Clarity in your currency OneSync is fully synchronized. You've completed 85% of your financial goals for April. Keep the momentum.</p>
+          </div>
+          <div class="local-time">
+            <span class="time-label">LOCAL TIME</span>
+            <span class="time-value" id="current-time">10:42 AM</span>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-header">
+              <div class="icon-box blue"><i class="fa-solid fa-building-columns"></i></div>
+              <div class="chart-mini positive">+2.4% <svg width="50" height="20" viewBox="0 0 50 20"><path d="M0,15 Q5,5 10,12 T20,8 T30,15 T40,5 T50,2" fill="none" stroke="#00f0ff" stroke-width="2" /></svg></div>
+            </div>
+            <div class="stat-title">Total Balance</div>
+            <div class="stat-value" id="home-balance-val">$42,850.00</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-header">
+              <div class="icon-box light-blue"><i class="fa-solid fa-piggy-bank"></i></div>
+              <div class="chart-mini target-text">Target $50k <svg width="50" height="20" viewBox="0 0 50 20"><path d="M0,18 Q10,18 15,10 T25,12 T35,5 T50,8" fill="none" stroke="#4dabf7" stroke-width="2" /></svg></div>
+            </div>
+            <div class="stat-title">Savings Goal</div>
+            <div class="stat-value">$12,400.00</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-header">
+              <div class="icon-box red"><i class="fa-solid fa-arrow-trend-down"></i></div>
+              <div class="chart-mini negative">-12% <svg width="50" height="20" viewBox="0 0 50 20"><path d="M0,5 Q10,5 15,12 T25,10 T35,18 T50,15" fill="none" stroke="#ff4b72" stroke-width="2" /></svg></div>
+            </div>
+            <div class="stat-title">Monthly Expenses</div>
+            <div class="stat-value" id="home-expenses-val">$3,120.45</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-header">
+              <div class="icon-box purple"><i class="fa-solid fa-receipt"></i></div>
+              <div class="chart-mini neutral">4 Pending</div>
+            </div>
+            <div class="stat-title">Split Requests</div>
+            <div class="stat-value">$840.00</div>
+          </div>
+        </div>
+
+        <div class="middle-row">
+          <div class="monthly-budget card">
+            <div class="card-header">
+              <h3>Monthly Budget</h3>
+              <i class="fa-solid fa-ellipsis-vertical"></i>
+            </div>
+            <p class="subtitle">Distribution for April 2024</p>
+            <div class="donut-chart-container">
+              <div class="donut-chart">
+                <div class="donut-segment"></div>
+                <div class="donut-inner">
+                  <div class="donut-content">
+                    <span class="percent">74%</span>
+                    <span class="label">UTILIZED</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="budget-legend">
+              <div class="legend-item"><span class="dot blue"></span> Fixed Costs <span class="val">$2,400</span></div>
+              <div class="legend-item"><span class="dot purple"></span> Investment <span class="val">$500</span></div>
+            </div>
+          </div>
+
+          <div class="right-middle">
+            <div class="daily-habits-header">
+              <h3>Daily Habits</h3>
+              <div class="toggle">
+                <button class="active">Week</button>
+                <button>Month</button>
+              </div>
+            </div>
+            <div class="habits-cards">
+              <div class="habit-card card">
+                <div class="habit-top">
+                  <div class="icon-box blue drop"><i class="fa-solid fa-droplet"></i></div>
+                  <div class="days">5/7 Days</div>
+                </div>
+                <h4>Hydration Target</h4>
+                <div class="dots-grid hydration" id="hydration-grid"></div>
+              </div>
+              <div class="habit-card card">
+                <div class="habit-top">
+                  <div class="icon-box purple barbell"><i class="fa-solid fa-dumbbell"></i></div>
+                  <div class="days">3/7 Days</div>
+                </div>
+                <h4>Morning Exercise</h4>
+                <div class="dots-grid exercise" id="exercise-grid"></div>
+              </div>
+            </div>
+
+            <div class="deep-work-streak card">
+              <div class="content">
+                <h3>Deep Work Streak</h3>
+                <p>You've hit your focus goal 12 days in a row!</p>
+                <button class="analytics-btn">View Analytics</button>
+              </div>
+              <div class="crystal-icon">
+                <i class="fa-brands fa-sketch"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="recent-flux card">
+          <div class="card-header">
+            <h3>Recent Flux</h3>
+            <a href="#" class="view-history">View History</a>
+          </div>
+          <div class="flux-list" id="home-flux-list"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="entry-modal">
+    <div class="modal-content card">
+      <h3>New Transaction</h3>
+      <div class="form-group">
+        <label>Type</label>
+        <select id="entry-type" class="form-input">
+          <option value="expense">Expense</option>
+          <option value="income">Income</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Title / Description</label>
+        <input type="text" id="entry-title" class="form-input" placeholder="e.g., Grocery Shopping">
+      </div>
+      <div class="form-group">
+        <label>Amount ($)</label>
+        <input type="number" id="entry-amount" class="form-input" placeholder="0.00">
+      </div>
+      <div class="modal-actions">
+        <button id="cancel-entry" class="filter-btn">Cancel</button>
+        <button id="save-entry" class="add-expense-btn">Save Entry</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>OneSync Dashboard | Alex Rivera</title>
+    <!-- Google Fonts + Font Awesome 6 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #F0F2F8;
+            font-family: 'Inter', sans-serif;
+            color: #1A1F36;
+            padding: 32px 24px;
+        }
+
+        /* main container */
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* top navigation tabs */
+        .tabs-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: #FFFFFF;
+            padding: 8px 24px;
+            border-radius: 80px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.05);
+            margin-bottom: 32px;
+            backdrop-filter: blur(2px);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 10px 24px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #5B6B8C;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tab-btn i {
+            font-size: 1.1rem;
+        }
+
+        .tab-btn:hover {
+            background: #EEF2FF;
+            color: #1F2B48;
+        }
+
+        .tab-btn.active {
+            background: #1E2F5E;
+            color: white;
+            box-shadow: 0 6px 12px -6px rgba(0, 32, 64, 0.2);
+        }
+
+        /* pages container */
+        .pages-container {
+            position: relative;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        .page.active-page {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* card design */
+        .card {
+            background: #FFFFFF;
+            border-radius: 28px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.01);
+            transition: transform 0.1s ease;
+            height: 100%;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            color: #0B132B;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 24px;
+            margin-bottom: 28px;
+        }
+
+        .grid-3col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        /* progress bar */
+        .progress-section {
+            margin: 16px 0 8px;
+        }
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: #44546F;
+        }
+        .progress-bar-bg {
+            background: #E9EDF2;
+            border-radius: 100px;
+            height: 8px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: #2D6A4F;
+            width: 0%;
+            height: 100%;
+            border-radius: 100px;
+        }
+        .fill-accent {
+            background: #2D6A4F;
+        }
+        .fill-blue {
+            background: #1E5F7A;
+        }
+        .utilized-badge {
+            background: #EFF6F0;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #2D6A4F;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 12px 0;
+            border-bottom: 1px solid #EDF2F7;
+        }
+        .stat-label {
+            font-weight: 500;
+            color: #4A5B7A;
+        }
+        .stat-value {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #0F2B3D;
+        }
+
+        .entry-badge {
+            background: #F2F4F8;
+            border-radius: 24px;
+            padding: 6px 14px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid #F0F2F5;
+        }
+        .transaction-detail {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .transaction-name {
+            font-weight: 600;
+        }
+        .transaction-meta {
+            font-size: 0.7rem;
+            color: #7A8AA5;
+        }
+        .amount {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .negative {
+            color: #C2410C;
+        }
+        .positive {
+            color: #2C7A4D;
+        }
+        .pending-chip {
+            font-size: 0.65rem;
+            background: #FFF1E5;
+            padding: 2px 8px;
+            border-radius: 50px;
+            color: #B45309;
+        }
+        .cleared-chip {
+            background: #E3F7EC;
+            color: #1F7840;
+        }
+
+        .btn-link {
+            background: none;
+            border: none;
+            color: #2C6280;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            margin-top: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-link i {
+            font-size: 0.8rem;
+        }
+
+        hr {
+            margin: 8px 0;
+            border-color: #ECF0F5;
+        }
+
+        .welcome-block {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFF 100%);
+            border-radius: 28px;
+            padding: 24px 28px;
+            margin-bottom: 32px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+            border: 1px solid #EFF3FA;
+        }
+
+        .greeting {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        .motivation-text {
+            color: #44556E;
+            margin-top: 6px;
+        }
+        .completion-highlight {
+            background: #EFF6FF;
+            border-radius: 40px;
+            padding: 6px 16px;
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 700px) {
+            body { padding: 20px 16px; }
+            .tabs-nav { border-radius: 40px; padding: 6px 12px; justify-content: center; }
+            .tab-btn { padding: 6px 16px; font-size: 0.8rem; }
+            .card-title { font-size: 1.1rem; }
+        }
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .mt-3 { margin-top: 1rem; }
+        .mb-2 { margin-bottom: 0.75rem; }
+        .badge-premium {
+            background: #E9E3FF;
+            color: #4F3B9C;
+            border-radius: 40px;
+            padding: 4px 12px;
+            font-weight: 600;
+            font-size: 0.7rem;
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <!-- TABS NAVIGATION (linking all pages) -->
+    <div class="tabs-nav">
+        <button class="tab-btn active" data-tab="home"><i class="fas fa-home"></i> Home</button>
+        <button class="tab-btn" data-tab="budget"><i class="fas fa-chart-pie"></i> Budget</button>
+        <button class="tab-btn" data-tab="habits"><i class="fas fa-calendar-check"></i> Habits</button>
+        <button class="tab-btn" data-tab="transactions"><i class="fas fa-exchange-alt"></i> Transactions</button>
+        <button class="tab-btn" data-tab="analytics"><i class="fas fa-chart-line"></i> Analytics</button>
+    </div>
+
+    <div class="pages-container">
+        <!-- ======================= HOME PAGE (exact design from SCREEN1.png) ======================= -->
+        <div id="home-page" class="page active-page">
+            <!-- welcome header -->
+            <div class="welcome-block">
+                <div class="flex-between">
+                    <div>
+                        <div class="greeting">Welcome back, Alex.</div>
+                        <div class="motivation-text">Your Clarity in your currency OneSync is fully synchronized. You’ve completed <strong>85%</strong> of your financial goals for April. Keep the momentum.</div>
+                    </div>
+                    <div class="completion-highlight"><i class="fas fa-chart-simple"></i> 85% goal completion</div>
+                </div>
+            </div>
+
+            <div class="grid-2col">
+                <!-- LEFT COLUMN: Monthly Budget + New Entry + Fixed/Invest -->
+                <div class="card">
+                    <div class="card-title">📊 Monthly Budget <span class="utilized-badge">74% UTILIZED</span></div>
+                    <div class="progress-section">
+                        <div class="progress-label"><span>Distribution for April 2024</span><span>74% used</span></div>
+                        <div class="progress-bar-bg"><div class="progress-fill fill-accent" style="width: 74%;"></div></div>
+                    </div>
+                    <div class="stat-row"><span class="stat-label">Fixed Costs</span><span class="stat-value">$2,400</span></div>
+                    <div class="stat-row"><span class="stat-label">Investment</span><span class="stat-value">$500</span></div>
+                    <div class="stat-row"><span class="stat-label">Remaining budget</span><span class="stat-value">$1,083</span></div>
+                    <div class="mt-3 flex-between">
+                        <div class="entry-badge"><i class="fas fa-user-plus"></i> New Entry</div>
+                        <span class="badge-premium"><i class="fas fa-crown"></i> Alex Rivera • Premium Member</span>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: Weekly Goals + Monthly Habits inside a nested grid? Actually we need separate cards: Weekly Goals, Monthly Habits, Deep Work, Recent Flux -->
+                <div style="display: flex; flex-direction: column; gap: 24px;">
+                    <!-- Weekly Goals Card -->
+                    <div class="card">
+                        <div class="card-title"><i class="fas fa-calendar-week"></i> Weekly Goals</div>
+                        <div class="stat-row"><span class="stat-label">Savings Goal</span><span class="stat-value">$12,400.00</span></div>
+                        <div class="progress-section"><div class="progress-label"><span>Target $50k</span><span>24.8%</span></div><div class="progress-bar-bg"><div class="progress-fill fill-blue" style="width: 24.8%;"></div></div></div>
+                        <div class="stat-row"><span class="stat-label">Monthly Expenses</span><span class="stat-value">$3,120.45</span></div>
+                        <div class="stat-row"><span class="stat-label">Split Requests</span><span class="stat-value">$840.00</span></div>
+                    </div>
+                    <!-- Monthly Habits Card -->
+                    <div class="card">
+                        <div class="card-title"><i class="fas fa-leaf"></i> Monthly Habits</div>
+                        <div class="stat-row"><span class="stat-label">💧 Hydration Target</span><span class="stat-value">74% UTILIZED</span></div>
+                        <div class="progress-bar-bg mb-2"><div class="progress-fill fill-accent" style="width: 74%;"></div></div>
+                        <div class="stat-row"><span class="stat-label">🏋️ Morning Exercise</span><span class="stat-value">74% UTILIZED</span></div>
+                        <div class="progress-bar-bg"><div class="progress-fill fill-accent" style="width: 74%;"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2col" style="margin-top: 8px;">
+                <!-- Deep Work Streak card -->
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-brain"></i> Deep Work Streak</div>
+                    <div style="font-size: 2.2rem; font-weight: 800; margin: 8px 0;">12 days</div>
+                    <div>🔥 You’ve hit your focus goal 12 days in a row!</div>
+                    <button class="btn-link" id="viewAnalyticsBtn"><i class="fas fa-chart-line"></i> View Analytics →</button>
+                </div>
+
+                <!-- Recent Flux Card (exactly as described) -->
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-clock"></i> Recent Flux</div>
+                    <div class="transaction-item">
+                        <div class="transaction-detail">
+                            <span class="transaction-name">Dinner at 'The Indigo'</span>
+                            <span class="transaction-meta"><i class="far fa-user"></i> Shared with Chloe & Mark • 2 hours ago</span>
+                        </div>
+                        <div class="amount negative">-$124.00 <span class="pending-chip">PENDING SPLIT</span></div>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-detail">
+                            <span class="transaction-name">Monthly Income Shell</span>
+                            <span class="transaction-meta">Direct Deposit • Yesterday</span>
+                        </div>
+                        <div class="amount positive">+$6,400.00 <span class="pending-chip cleared-chip">CLEARED</span></div>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-detail">
+                            <span class="transaction-name">Received from James K.</span>
+                            <span class="transaction-meta">Subscription Split • Apr 12</span>
+                        </div>
+                        <div class="amount positive">+$85.50 <span class="pending-chip cleared-chip">CLEARED</span></div>
+                    </div>
+                    <div class="flex-between" style="margin-top: 8px;">
+                        <span></span>
+                        <button class="btn-link" id="viewHistoryBtn"><i class="fas fa-history"></i> View History →</button>
+                    </div>
+                    <!-- additional split/cleared summary as shown in original -->
+                    <hr>
+                    <div class="flex-between" style="margin-top: 8px;">
+                        <span><i class="fas fa-spinner"></i> Pending split total</span>
+                        <span class="negative">-$124.00</span>
+                    </div>
+                    <div class="flex-between">
+                        <span><i class="fas fa-check-circle"></i> Cleared total (recent)</span>
+                        <span class="positive">+$6,485.50</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- subtle daily habits hint (keeping original daily habits header) but we add as extra to match context -->
+            <div class="card mt-3" style="margin-top: 8px;">
+                <div class="card-title"><i class="fas fa-sun"></i> Daily Habits <span style="font-size:0.7rem;">⚡ consistent tracker</span></div>
+                <div class="grid-2col" style="gap: 12px;">
+                    <div><span class="stat-label">Morning reflection</span><div class="progress-bar-bg mt-1"><div class="progress-fill" style="width: 90%; background:#5C8D7A;"></div></div></div>
+                    <div><span class="stat-label">Read 30 min</span><div class="progress-bar-bg mt-1"><div class="progress-fill" style="width: 65%; background:#5C8D7A;"></div></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================= BUDGET PAGE ======================= -->
+        <div id="budget-page" class="page">
+            <div class="welcome-block" style="background: #F3F6FD;">
+                <div class="greeting"><i class="fas fa-coins"></i> Budget & Financials</div>
+                <div class="motivation-text">Detailed breakdown for April 2024 — you’re on track with 74% utilization.</div>
+            </div>
+            <div class="grid-2col">
+                <div class="card">
+                    <div class="card-title">📉 Expense categories</div>
+                    <div class="stat-row"><span>🏠 Housing & Utilities</span><span>$1,450</span></div>
+                    <div class="stat-row"><span>🍽️ Dining & Groceries</span><span>$620</span></div>
+                    <div class="stat-row"><span>🚗 Transport</span><span>$330</span></div>
+                    <div class="stat-row"><span>📱 Subscriptions</span><span>$245</span></div>
+                    <div class="stat-row"><span>💰 Investments (ETF/Stocks)</span><span>$500</span></div>
+                    <div class="stat-row font-weight-bold"><span>Total Fixed + Flex</span><span>$3,145</span></div>
+                </div>
+                <div class="card">
+                    <div class="card-title">🎯 Savings Progress</div>
+                    <div class="progress-label">Goal: $50,000 · saved $12,400</div>
+                    <div class="progress-bar-bg mb-3"><div class="progress-fill fill-blue" style="width: 24.8%;"></div></div>
+                    <div class="stat-row"><span>Monthly surplus (est.)</span><span class="positive">+$1,240</span></div>
+                    <div class="stat-row"><span>Split requests pending</span><span>$840.00</span></div>
+                    <div class="stat-row"><span>Investment returns (Apr)</span><span class="positive">+$78.40</span></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-title">📅 Budget vs Actual</div>
+                <div class="stat-row"><span>Planned Fixed Costs</span><span>$2,400</span><span class="positive">✔️ On target</span></div>
+                <div class="stat-row"><span>Planned Investment</span><span>$500</span><span class="positive">✔️ Achieved</span></div>
+                <div class="stat-row"><span>Discretionary</span><span>$420</span><span>Under by $55</span></div>
+            </div>
+        </div>
+
+        <!-- ======================= HABITS PAGE ======================= -->
+        <div id="habits-page" class="page">
+            <div class="welcome-block">
+                <div class="greeting"><i class="fas fa-heartbeat"></i> Habit OneSync</div>
+                <div>Consistency builds momentum — track monthly & daily streaks</div>
+            </div>
+            <div class="grid-2col">
+                <div class="card">
+                    <div class="card-title">💧 Hydration Challenge</div>
+                    <div class="progress-label">74% utilized · 5.2L daily average</div>
+                    <div class="progress-bar-bg mb-3"><div class="progress-fill fill-accent" style="width: 74%;"></div></div>
+                    <div class="card-title mt-3">🏃 Morning Exercise</div>
+                    <div class="progress-label">74% utilized (22/30 days)</div>
+                    <div class="progress-bar-bg"><div class="progress-fill fill-accent" style="width: 74%;"></div></div>
+                </div>
+                <div class="card">
+                    <div class="card-title">🔥 Deep Work Streak</div>
+                    <div class="stat-row"><span>Current streak</span><span class="stat-value">12 days</span></div>
+                    <div class="stat-row"><span>Best streak</span><span>22 days</span></div>
+                    <div class="stat-row"><span>Weekly focus hours</span><span>34 hrs</span></div>
+                    <button class="btn-link" id="analyticsFromHabits"><i class="fas fa-chart-simple"></i> See detailed focus analytics →</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-title"><i class="fas fa-list-check"></i> Weekly Goals tracker</div>
+                <div class="stat-row"><span>Savings goal progress</span><span>$12,400 / $50k</span><span>24.8%</span></div>
+                <div class="stat-row"><span>Split requests to settle</span><span>$840.00</span><span>Pending 2 splits</span></div>
+                <div class="stat-row"><span>Monthly expenses target</span><span>$3,120.45 / $4,200</span><span>74%</span></div>
+            </div>
+        </div>
+
+        <!-- ======================= TRANSACTIONS PAGE ======================= -->
+        <div id="transactions-page" class="page">
+            <div class="welcome-block">
+                <div class="greeting"><i class="fas fa-receipt"></i> Transaction Flux</div>
+                <div>Complete history & pending settlements</div>
+            </div>
+            <div class="card">
+                <div class="card-title">📋 Recent activity</div>
+                <div class="transaction-item"><div><span class="transaction-name">Dinner at 'The Indigo'</span><div class="transaction-meta">Shared: Chloe & Mark · Apr 13, 2025</div></div><div class="amount negative">-$124.00 <span class="pending-chip">PENDING SPLIT</span></div></div>
+                <div class="transaction-item"><div><span class="transaction-name">Monthly Income Shell</span><div class="transaction-meta">Employer deposit · Apr 12</div></div><div class="amount positive">+$6,400.00 <span class="pending-chip cleared-chip">CLEARED</span></div></div>
+                <div class="transaction-item"><div><span class="transaction-name">James K. (Split subscription)</span><div class="transaction-meta">Spotify Family Plan · Apr 10</div></div><div class="amount positive">+$85.50 <span class="pending-chip cleared-chip">CLEARED</span></div></div>
+                <div class="transaction-item"><div><span class="transaction-name">Gym membership</span><div class="transaction-meta">Monthly auto-pay · Apr 5</div></div><div class="amount negative">-$89.99 <span class="pending-chip cleared-chip">CLEARED</span></div></div>
+                <div class="transaction-item"><div><span class="transaction-name">Freelance payment (M. Chen)</span><div class="transaction-meta">Design project · Apr 2</div></div><div class="amount positive">+$1,200.00 <span class="pending-chip cleared-chip">CLEARED</span></div></div>
+                <hr>
+                <div class="flex-between"><span><i class="fas fa-hourglass-half"></i> Total pending splits</span><span class="negative">-$124.00</span></div>
+                <div class="flex-between"><span><i class="fas fa-check-circle"></i> Total cleared (April)</span><span class="positive">+$7,685.50</span></div>
+                <button class="btn-link mt-3"><i class="fas fa-download"></i> Export full history</button>
+            </div>
+        </div>
+
+        <!-- ======================= ANALYTICS PAGE ======================= -->
+        <div id="analytics-page" class="page">
+            <div class="welcome-block">
+                <div class="greeting"><i class="fas fa-chart-line"></i> Performance Analytics</div>
+                <div>Goal completion & habit trends</div>
+            </div>
+            <div class="grid-2col">
+                <div class="card">
+                    <div class="card-title">📈 Financial goal completion</div>
+                    <div class="progress-label">April goal progress: 85%</div>
+                    <div class="progress-bar-bg mb-3"><div class="progress-fill fill-accent" style="width: 85%;"></div></div>
+                    <div class="stat-row"><span>Savings target (annual)</span><span>$50,000</span><span>24% achieved</span></div>
+                    <div class="stat-row"><span>Investment ROI (MTD)</span><span class="positive">+3.2%</span></div>
+                </div>
+                <div class="card">
+                    <div class="card-title">🧠 Deep work consistency</div>
+                    <div class="stat-row"><span>Focus score</span><span>92 / 100</span></div>
+                    <div class="stat-row"><span>Streak record</span><span>12 days 🔥</span></div>
+                    <div class="stat-row"><span>Average daily focus</span><span>3.8 hours</span></div>
+                    <button class="btn-link" id="backHomeBtn"><i class="fas fa-arrow-left"></i> Back to Dashboard</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-title">🏆 Habit adherence (April)</div>
+                <div class="stat-row"><span>Hydration</span><div class="progress-bar-bg" style="width: 60%;"><div class="progress-fill" style="width: 74%;"></div></div><span>74%</span></div>
+                <div class="stat-row"><span>Morning Exercise</span><div class="progress-bar-bg" style="width: 60%;"><div class="progress-fill" style="width: 74%;"></div></div><span>74%</span></div>
+                <div class="stat-row"><span>Reading habit</span><div class="progress-bar-bg" style="width: 60%;"><div class="progress-fill" style="width: 68%; background:#517EA6;"></div></div><span>68%</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // TAB SWITCHING LOGIC (linking all pages)
+    const tabs = document.querySelectorAll('.tab-btn');
+    const pages = document.querySelectorAll('.page');
+
+    function switchTab(tabId) {
+        pages.forEach(page => page.classList.remove('active-page'));
+        const activePage = document.getElementById(`${tabId}-page`);
+        if(activePage) activePage.classList.add('active-page');
+        tabs.forEach(btn => {
+            const btnTab = btn.getAttribute('data-tab');
+            if(btnTab === tabId) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+    }
+
+    tabs.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const targetTab = btn.getAttribute('data-tab');
+            switchTab(targetTab);
+        });
+    });
+
+    // Additional navigation: "View Analytics" from home -> go to analytics tab
+    const viewAnalyticsBtn = document.getElementById('viewAnalyticsBtn');
+    if(viewAnalyticsBtn) {
+        viewAnalyticsBtn.addEventListener('click', () => {
+            switchTab('analytics');
+        });
+    }
+    // viewHistoryBtn (home card) goes to transactions
+    const viewHistoryBtn = document.getElementById('viewHistoryBtn');
+    if(viewHistoryBtn) {
+        viewHistoryBtn.addEventListener('click', () => {
+            switchTab('transactions');
+        });
+    }
+    // from habits page analytics button
+    const analyticsFromHabits = document.getElementById('analyticsFromHabits');
+    if(analyticsFromHabits) {
+        analyticsFromHabits.addEventListener('click', () => {
+            switchTab('analytics');
+        });
+    }
+    const backHomeBtn = document.getElementById('backHomeBtn');
+    if(backHomeBtn) {
+        backHomeBtn.addEventListener('click', () => {
+            switchTab('home');
+        });
+    }
+
+    // Also add any fallback for consistency: ensure that all pages are linked.
+    // Additional link: the budget page can stay, but user can click tabs.
+    console.log("Dashboard fully linked: Home, Budget, Habits, Transactions, Analytics");
+</script>
+</body>
+</html>
+
+
